@@ -55,6 +55,7 @@
     'not-found': "We couldn't find that name. Please check the spelling and use the name on your invitation. Still stuck? Text Sarah at (832) 372-3304.",
     'multiple': "More than one guest has that name. Please text Sarah at (832) 372-3304 and she'll get you sorted.",
     'missing-name': 'Please enter your first and last name.',
+    'couple': "That's the happy couple! Derek and Sarah are already marked as attending.",
   };
 
   findStep.addEventListener('submit', async (e) => {
@@ -127,10 +128,11 @@
 
       if (m.plusOne) {
         li.classList.add('is-plus');
-        name.innerHTML = '<span class="rsvp-tag">Plus-one</span>';
+        name.innerHTML = '<span class="rsvp-tag"></span>';
+        name.firstChild.textContent = m.plusOneOf ? `Plus-one for ${m.plusOneOf}` : 'Plus-one';
         const hint = document.createElement('p');
         hint.className = 'rsvp-plus-hint';
-        hint.textContent = m.first ? `${fullName(m)}` : "You're welcome to bring a guest.";
+        hint.textContent = m.first ? fullName(m) : "You're welcome to bring a guest.";
         li.append(name, hint, choiceButtons(m, ['Bringing a guest', 'No guest']));
 
         const names = document.createElement('div');
@@ -201,6 +203,7 @@
           closed: 'RSVPs closed on June 1, 2027. Please text Sarah at (832) 372-3304 for any changes.',
           changed: 'Your invitation was just updated. Please search for your name again.',
           'plusone-name': "Please add your guest's first and last name.",
+          'plusone-invited': "Good news: that person already has their own invitation! They can RSVP with their own name. Please leave your plus-one blank or choose someone else.",
         };
         say(msg, errors[data.error] || 'Something went wrong. Please try again.', true);
         return;
