@@ -1,0 +1,154 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Derek &amp; Sarah · July 24, 2027</title>
+  <meta name="description" content="You're invited to the wedding of Derek Jimenez and Sarah Wendler on July 24, 2027.">
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:ital,wght@0,400;0,500;0,600;1,400&family=Pinyon+Script&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="styles.css">
+</head>
+<body>
+  <!-- Falling petals get added here after the envelope opens -->
+  <div class="petals" aria-hidden="true"></div>
+
+  <!-- Reusable wildflower shape -->
+  <svg width="0" height="0" style="position:absolute" aria-hidden="true">
+    <defs>
+      <symbol id="bloom" viewBox="-10 -10 20 20">
+        <ellipse cx="0" cy="-5" rx="3.3" ry="5"/>
+        <ellipse cx="0" cy="-5" rx="3.3" ry="5" transform="rotate(72)"/>
+        <ellipse cx="0" cy="-5" rx="3.3" ry="5" transform="rotate(144)"/>
+        <ellipse cx="0" cy="-5" rx="3.3" ry="5" transform="rotate(216)"/>
+        <ellipse cx="0" cy="-5" rx="3.3" ry="5" transform="rotate(288)"/>
+        <circle r="2.6" fill="#E9B95B"/>
+      </symbol>
+    </defs>
+  </svg>
+
+  <main>
+    <!-- ============ STEP 1: THE ENVELOPE ============ -->
+    <section class="envelope-scene" id="envelopeScene">
+      <p class="eyebrow">You're invited</p>
+
+      <button class="envelope" id="envelope" type="button" aria-label="Open your invitation">
+        <span class="env-back"></span>
+        <span class="letter">
+          <span class="letter-names">Derek <em>&amp;</em> Sarah</span>
+          <span class="letter-date">07 · 24 · 2027</span>
+        </span>
+        <!-- Front pocket of the open envelope (from images/envelope-open-source.webp) -->
+        <span class="env-pocket-open"></span>
+        <!-- Closed envelope front, cut from images/envelope-source.webp (envelope sits at x 52-1070, y 343-1039 in that image) -->
+        <svg class="env-pocket" viewBox="0 0 1018 696" aria-hidden="true">
+          <image href="images/envelope-source.webp" x="-52" y="-343" width="1122" height="1402"/>
+        </svg>
+        <span class="env-flap">
+          <svg class="flap-front" viewBox="0 0 1018 696" aria-hidden="true">
+            <defs>
+              <!-- the flap with its cord and lace -->
+              <clipPath id="flapClip"><polygon points="0,0 1018,0 1018,180 718,480 588,610 508,680 430,610 300,480 0,180"/></clipPath>
+              <!-- soft-edged patch that hides the original E ♡ E -->
+              <filter id="patchSoft" x="-20%" y="-30%" width="140%" height="160%"><feGaussianBlur stdDeviation="6"/></filter>
+              <mask id="patchMask" maskUnits="userSpaceOnUse" x="0" y="0" width="1018" height="696">
+                <rect x="424" y="200" width="168" height="82" fill="#FFFFFF" filter="url(#patchSoft)"/>
+              </mask>
+            </defs>
+            <g clip-path="url(#flapClip)">
+              <image href="images/envelope-source.webp" x="-52" y="-343" width="1122" height="1402"/>
+              <!-- blank paper copied from just above the monogram -->
+              <image href="images/envelope-source.webp" x="-52" y="-265" width="1122" height="1402" mask="url(#patchMask)"/>
+              <!-- D ♡ S -->
+              <g class="monogram">
+                <text x="480" y="267" text-anchor="end">D</text>
+                <path d="M508 251 C 496 243, 495 233, 501 231 C 504 230, 507 232, 508 235 C 509 232, 512 230, 515 231 C 521 233, 520 243, 508 251 Z" fill="none" stroke="#3B2A1F" stroke-width="2.3" stroke-linejoin="round"/>
+                <text x="536" y="267" text-anchor="start">S</text>
+              </g>
+            </g>
+          </svg>
+          <span class="flap-back"></span>
+        </span>
+      </button>
+
+      <p class="hint">Tap the envelope to open</p>
+    </section>
+
+    <!-- ============ STEP 2: THE INVITATION ============ -->
+    <section class="invitation" id="invitation" hidden>
+      <div class="card">
+        <svg class="garland reveal" style="--i:0" viewBox="0 0 240 60" aria-hidden="true">
+          <path d="M8 40 C 55 12, 95 56, 120 32 S 188 10, 232 38" fill="none" stroke="#6F8160" stroke-width="1.4" stroke-linecap="round"/>
+          <ellipse cx="60" cy="27" rx="7" ry="2.6" fill="#A6B791" transform="rotate(-25 60 27)"/>
+          <ellipse cx="100" cy="44" rx="7" ry="2.6" fill="#A6B791" transform="rotate(30 100 44)"/>
+          <ellipse cx="146" cy="22" rx="7" ry="2.6" fill="#A6B791" transform="rotate(-20 146 22)"/>
+          <ellipse cx="186" cy="24" rx="7" ry="2.6" fill="#A6B791" transform="rotate(25 186 24)"/>
+          <use href="#bloom" x="26" y="20" width="22" height="22" fill="#E8B5AB"/>
+          <use href="#bloom" x="72" y="32" width="16" height="16" fill="#C6AAE2"/>
+          <use href="#bloom" x="106" y="16" width="28" height="28" fill="#F1DC8F"/>
+          <use href="#bloom" x="152" y="10" width="18" height="18" fill="#94B9DC"/>
+          <use href="#bloom" x="198" y="24" width="20" height="20" fill="#E8B5AB"/>
+        </svg>
+
+        <p class="kicker reveal" style="--i:1">Together with their families</p>
+
+        <h1 class="names reveal" style="--i:2" id="inviteHeading" tabindex="-1">
+          <span>Derek Jimenez</span>
+          <span class="amp">&amp;</span>
+          <span>Sarah Wendler</span>
+        </h1>
+
+        <p class="announce reveal" style="--i:3">are getting married</p>
+
+        <div class="dots reveal" style="--i:4" aria-hidden="true">
+          <span style="--c:#A6B791"></span>
+          <span style="--c:#E8B5AB"></span>
+          <span style="--c:#F1DC8F"></span>
+          <span style="--c:#94B9DC"></span>
+          <span style="--c:#C6AAE2"></span>
+        </div>
+
+        <p class="date reveal" style="--i:5">
+          <span>Saturday</span>
+          <strong>July 24, 2027</strong>
+        </p>
+        <p class="place reveal" style="--i:6">Circle of Seven Ranch · East Bernard, Texas</p>
+
+        <!-- Photo strip: a flat row of photos that slides left across the full page and loops.
+             Photos live in images/photo-1.jpg ... photo-6.jpg. To add one, copy a <figure> line.
+             Order alternates grass / water: 1 field, 2 lake, 3 field, 5 dock, 4 field, 6 dock. -->
+        <div class="strip reveal" style="--i:7" aria-label="Photos of Derek and Sarah">
+          <div class="strip-track">
+            <div class="strip-set">
+              <figure class="photo" style="--a:#F4D3CC;--b:#E8B5AB"><span class="photo-placeholder">Photo 1</span><img src="images/photo-1.jpg" style="object-position:48% 75%" alt="Derek and Sarah" onerror="this.remove()"></figure>
+              <figure class="photo" style="--a:#F7EBC0;--b:#F1DC8F"><span class="photo-placeholder">Photo 2</span><img src="images/photo-2.jpg" style="object-position:53% 62%" alt="Derek and Sarah" onerror="this.remove()"></figure>
+              <figure class="photo" style="--a:#D7E3EF;--b:#94B9DC"><span class="photo-placeholder">Photo 3</span><img src="images/photo-3.jpg" style="object-position:50% 55%" alt="Derek and Sarah" onerror="this.remove()"></figure>
+              <figure class="photo" style="--a:#DCE5D1;--b:#A6B791"><span class="photo-placeholder">Photo 5</span><img src="images/photo-5.jpg" style="object-position:47% 60%" alt="Derek and Sarah" onerror="this.remove()"></figure>
+              <figure class="photo" style="--a:#E6DAF3;--b:#C6AAE2"><span class="photo-placeholder">Photo 4</span><img src="images/photo-4.jpg" style="object-position:52% 55%" alt="Derek and Sarah" onerror="this.remove()"></figure>
+              <figure class="photo" style="--a:#F4D3CC;--b:#E8B5AB"><span class="photo-placeholder">Photo 6</span><img src="images/photo-6.jpg" style="object-position:50% 45%" alt="Derek and Sarah" onerror="this.remove()"></figure>
+            </div>
+          </div>
+        </div>
+
+        <div class="countdown reveal" style="--i:8" id="countdown" aria-label="Countdown to the wedding">
+          <div><b data-unit="days">0</b><small>Days</small></div>
+          <div><b data-unit="hours">0</b><small>Hours</small></div>
+          <div><b data-unit="minutes">0</b><small>Minutes</small></div>
+        </div>
+
+        <!-- The RSVP link will point to the RSVP page once it's built -->
+        <div class="actions reveal" style="--i:9">
+          <a class="btn btn-primary" href="#rsvp">RSVP</a>
+          <a class="btn btn-ghost" href="details.html">Wedding details</a>
+          <a class="btn btn-ghost" href="registry.html">Registry</a>
+        </div>
+        <p class="rsvp-by reveal" style="--i:10">Kindly reply by June 1, 2027</p>
+        <p class="faq-link reveal" style="--i:11">Questions? Visit our <a href="faq.html">FAQ</a></p>
+      </div>
+    </section>
+  </main>
+
+  <script src="script.js"></script>
+</body>
+</html>

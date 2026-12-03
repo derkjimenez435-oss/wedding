@@ -1,0 +1,121 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Registry · Derek &amp; Sarah</title>
+  <meta name="description" content="Wedding registry for Derek Jimenez and Sarah Wendler.">
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:ital,wght@0,400;0,500;0,600;1,400&family=Pinyon+Script&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="styles.css">
+  <link rel="stylesheet" href="details.css">
+</head>
+<body class="details-page">
+
+  <svg width="0" height="0" style="position:absolute" aria-hidden="true">
+    <defs>
+      <symbol id="bloom" viewBox="-10 -10 20 20">
+        <ellipse cx="0" cy="-5" rx="3.3" ry="5"/>
+        <ellipse cx="0" cy="-5" rx="3.3" ry="5" transform="rotate(72)"/>
+        <ellipse cx="0" cy="-5" rx="3.3" ry="5" transform="rotate(144)"/>
+        <ellipse cx="0" cy="-5" rx="3.3" ry="5" transform="rotate(216)"/>
+        <ellipse cx="0" cy="-5" rx="3.3" ry="5" transform="rotate(288)"/>
+        <circle r="2.6" fill="#E9B95B"/>
+      </symbol>
+    </defs>
+  </svg>
+
+  <!-- ============ TOP BAR ============ -->
+  <header class="topbar">
+    <div class="topbar-row">
+      <a class="back-link" href="index.html#invite">&larr; Invitation</a>
+      <a class="monogram" href="index.html#invite" aria-label="Back to the invitation">D<i>&amp;</i>S</a>
+      <a class="btn btn-primary btn-small" href="index.html#rsvp">RSVP</a>
+    </div>
+    <nav class="section-nav" aria-label="Wedding pages">
+      <a href="details.html#timeline">Timeline</a>
+      <a href="details.html#drinks">Drinks</a>
+      <a href="details.html#location">Location</a>
+      <a href="details.html#dress-code">Dress Code</a>
+      <a href="details.html#wedding-party">Wedding Party</a>
+      <a href="details.html#hotels">Hotel</a>
+      <a href="registry.html" class="is-active" aria-current="page">Registry</a>
+      <a href="faq.html">FAQ</a>
+      <a href="details.html#nala">Nala's Corner</a>
+    </nav>
+  </header>
+
+  <main>
+    <!-- ============ HERO ============ -->
+    <section class="details-hero">
+      <svg class="garland fade-up" viewBox="0 0 240 60" aria-hidden="true">
+        <path d="M8 40 C 55 12, 95 56, 120 32 S 188 10, 232 38" fill="none" stroke="#6F8160" stroke-width="1.4" stroke-linecap="round"/>
+        <ellipse cx="60" cy="27" rx="7" ry="2.6" fill="#A6B791" transform="rotate(-25 60 27)"/>
+        <ellipse cx="100" cy="44" rx="7" ry="2.6" fill="#A6B791" transform="rotate(30 100 44)"/>
+        <ellipse cx="146" cy="22" rx="7" ry="2.6" fill="#A6B791" transform="rotate(-20 146 22)"/>
+        <ellipse cx="186" cy="24" rx="7" ry="2.6" fill="#A6B791" transform="rotate(25 186 24)"/>
+        <use href="#bloom" x="26" y="20" width="22" height="22" fill="#E8B5AB"/>
+        <use href="#bloom" x="72" y="32" width="16" height="16" fill="#C6AAE2"/>
+        <use href="#bloom" x="106" y="16" width="28" height="28" fill="#F1DC8F"/>
+        <use href="#bloom" x="152" y="10" width="18" height="18" fill="#94B9DC"/>
+        <use href="#bloom" x="198" y="24" width="20" height="20" fill="#E8B5AB"/>
+      </svg>
+      <p class="kicker fade-up">Saturday · July 24, 2027</p>
+      <h1 class="page-title fade-up">Our Registry</h1>
+    </section>
+
+    <!-- ============ REGISTRY ============ -->
+    <section class="panel registry-panel">
+      <p class="registry-intro fade-up">Your presence at our wedding is the greatest gift of all. If you'd like to celebrate with a gift, we've put together a registry on Amazon.</p>
+
+      <div class="gifts">
+        <article class="gift gift-feature fade-up">
+          <svg class="gift-icon" viewBox="0 0 48 48" aria-hidden="true">
+            <rect x="8" y="20" width="32" height="22" rx="3" fill="#F7E3DE"/>
+            <rect x="6" y="14" width="36" height="8" rx="2.5" fill="#E8B5AB"/>
+            <rect x="21.5" y="14" width="5" height="28" fill="#A6B791"/>
+            <path d="M24 14 C 18 4, 9 8, 13 13 C 15 15, 20 14.5, 24 14 Z M24 14 C 30 4, 39 8, 35 13 C 33 15, 28 14.5, 24 14 Z" fill="#A6B791"/>
+          </svg>
+          <h3>Amazon Wedding Registry</h3>
+          <p class="gift-note">Gifts can be shipped straight to us.</p>
+          <!-- Amazon registry (guest view) -->
+          <a class="btn btn-primary" id="registryLink" href="https://www.amazon.com/wedding/guest-view/2PQIF4X299E26" target="_blank" rel="noopener">View our Amazon registry</a>
+          <p class="gift-soon" id="registrySoon">Our registry link is coming soon!</p>
+        </article>
+      </div>
+    </section>
+
+    <!-- ============ FOOTER ============ -->
+    <footer class="details-footer fade-up">
+      <p class="footer-script">We can't wait to celebrate with you</p>
+      <a class="btn btn-primary" href="index.html#rsvp">RSVP</a>
+      <p class="rsvp-by">Kindly reply by June 1, 2027</p>
+    </footer>
+  </main>
+
+  <script>
+    (() => {
+      // Fade things in as guests scroll
+      const items = document.querySelectorAll('.fade-up');
+      if ('IntersectionObserver' in window) {
+        const io = new IntersectionObserver((entries) => {
+          entries.forEach((e) => { if (e.isIntersecting) { e.target.classList.add('is-in'); io.unobserve(e.target); } });
+        }, { threshold: 0.15 });
+        items.forEach((el) => io.observe(el));
+      } else {
+        items.forEach((el) => el.classList.add('is-in'));
+      }
+
+      // Until the Amazon link is added, show "coming soon" instead of a dead button
+      const link = document.getElementById('registryLink');
+      const soon = document.getElementById('registrySoon');
+      if (link.getAttribute('href') === '#') {
+        link.hidden = true;
+      } else {
+        soon.hidden = true;
+      }
+    })();
+  </script>
+</body>
+</html>

@@ -1,0 +1,383 @@
+/* ========== Palette (from your mood board) ========== */
+:root {
+  --sage: #A6B791;
+  --sage-deep: #6F8160;
+  --sage-paper: #B6C4A2;
+  --sage-fold: #C2CEAF;
+  --sage-shade: #9EAF88;
+  --blush: #E8B5AB;
+  --rose: #C97B6E;
+  --butter: #F1DC8F;
+  --sky: #94B9DC;
+  --sky-backdrop: #A3C4E3;  /* the blue from "Our colors" (#95BBDE), a hair lighter */
+  --lavender: #C6AAE2;
+  --cream: #FBF6EC;
+  --paper: #FFFDF8;
+  --ink: #3D4636;
+  --muted: #6E7564;
+
+  --script: "Pinyon Script", cursive;
+  --serif: "Cormorant Garamond", Georgia, serif;
+  color-scheme: light;
+}
+
+*, *::before, *::after { box-sizing: border-box; margin: 0; }
+[hidden] { display: none !important; }
+
+body {
+  min-height: 100vh;
+  font-family: var(--serif);
+  font-size: 18px;
+  color: var(--ink);
+  background: var(--cream);
+  overflow-x: hidden;
+  -webkit-font-smoothing: antialiased;
+}
+
+/* Soft watercolor wash in the wedding colors */
+body::before {
+  content: "";
+  position: fixed;
+  inset: 0;
+  z-index: -1;
+  background:
+    radial-gradient(ellipse at 8% 0%, rgba(232, 181, 171, .38), transparent 50%),
+    radial-gradient(ellipse at 100% 18%, rgba(148, 185, 220, .30), transparent 45%),
+    radial-gradient(ellipse at 0% 100%, rgba(166, 183, 145, .38), transparent 50%),
+    radial-gradient(ellipse at 100% 100%, rgba(198, 170, 226, .32), transparent 50%),
+    radial-gradient(ellipse at 50% 50%, rgba(241, 220, 143, .18), transparent 60%);
+}
+
+/* ========== ENVELOPE SCENE ========== */
+.envelope-scene {
+  min-height: 100vh;
+  min-height: 100svh;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+  gap: 2rem;
+  padding: 2rem 16px;
+  background: var(--sky-backdrop);
+  transition: opacity .9s ease, transform .9s ease;
+}
+.envelope-scene.is-leaving {
+  opacity: 0;
+  transform: translateY(30px) scale(.95);
+  pointer-events: none;
+}
+
+.eyebrow {
+  font-size: clamp(.8rem, 2.6vw, .95rem);
+  letter-spacing: .38em;
+  text-transform: uppercase;
+  color: #2E4A66;
+  transition: opacity .5s;
+}
+.hint {
+  font-style: italic;
+  font-size: 1.15rem;
+  color: #2E4A66;
+  transition: opacity .4s;
+}
+.is-opening .eyebrow,
+.is-opening .hint { opacity: 0; }
+
+/* The envelope stays perfectly still until it's opened */
+.envelope {
+  /* sized so the envelope AND its open flap fit on screen */
+  --w: min(88vw, 560px, calc((100vh - 170px) * .74));
+  position: relative;
+  width: var(--w);
+  aspect-ratio: 1018 / 696;   /* same shape as the envelope image */
+  margin-top: max(0px, calc(var(--w) * .613 - 70px));   /* room above for the open flap */
+  padding: 0;
+  border: 0;
+  background: none;
+  cursor: pointer;
+  perspective: 1600px;
+  -webkit-tap-highlight-color: transparent;
+}
+.is-opening .envelope { cursor: default; }
+.envelope:focus-visible { outline: 2px dashed #2E4A66; outline-offset: 10px; border-radius: 8px; }
+
+.env-back, .letter, .env-pocket, .env-flap { position: absolute; }
+
+/* Envelope built from your reference image (images/envelope-source.webp) */
+.envelope { --env-radius: 1.1%; }
+/* Inside of the envelope (floral liner), cut from images/envelope-open-source.webp:
+   the open envelope's body sits at x 815-1484, y 452-870 in that image */
+.env-back,
+.env-pocket-open {
+  background: url("images/envelope-open-source.webp") 94% 74.59% / 229.6% 244.98% no-repeat;
+}
+.env-back {
+  inset: 0;
+  z-index: 1;
+  border-radius: var(--env-radius) / 1.6%;
+  box-shadow:
+    0 2px 3px rgba(40, 50, 60, .12),
+    0 26px 50px -20px rgba(30, 60, 95, .45);
+}
+
+.letter {
+  left: 10%;   /* a little narrower so the floral liner shows on both sides */
+  right: 10%;
+  top: 5%;
+  height: 90%;
+  z-index: 2;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: .35rem;
+  padding-top: 8%;
+  border-radius: 4px;
+  background: var(--paper);
+  box-shadow: 0 2px 8px rgba(0, 0, 0, .08);
+  transition: transform 1.2s cubic-bezier(.22, .8, .3, 1);
+}
+.letter-names {
+  font-family: var(--script);
+  font-size: clamp(1.9rem, 8vw, 2.9rem);
+  line-height: 1.1;
+  color: var(--ink);
+}
+.letter-names em { font-style: normal; color: var(--rose); }
+.letter-date { font-size: clamp(.7rem, 2.4vw, .85rem); letter-spacing: .3em; color: var(--muted); }
+
+/* Front of the envelope (the image). While closed it shows the whole picture;
+   once opening starts, the flap area is cut away so the inside shows. */
+.env-pocket {
+  inset: 0;
+  z-index: 3;
+  width: 100%;
+  height: 100%;
+  border-radius: var(--env-radius) / 1.6%;
+  transition: opacity .6s ease;
+}
+/* Front pocket of the OPEN envelope (side folds + the taller bottom fold), in front of the card */
+.env-pocket-open {
+  position: absolute;
+  inset: 0;
+  z-index: 3;
+  border-radius: var(--env-radius) / 1.6%;
+  clip-path: polygon(0% .9%, 12.7% 6%, 21.7% 20.4%, 29.4% 33.3%, 30.6% 41.4%, 69.5% 41.4%, 70.7% 33.3%, 80% 16.1%, 90.4% 4.1%, 100% .3%, 100% 100%, 0% 100%);
+}
+/* closed picture fades away to reveal the open envelope as the flap lifts */
+.envelope.is-open .env-pocket { opacity: 0; }
+
+/* Top flap: front = the flap and lace from the image, back = plain paper inside */
+.env-flap {
+  left: 0;
+  top: 0;
+  width: 100%;
+  height: 100%;
+  z-index: 4;
+  transform-origin: top center;
+  transform-style: preserve-3d;
+  transition: transform 1s cubic-bezier(.45, .05, .3, 1);
+}
+.flap-front, .flap-back {
+  position: absolute;
+  inset: 0;
+  width: 100%;
+  height: 100%;
+  -webkit-backface-visibility: hidden;
+  backface-visibility: hidden;
+}
+.monogram text {
+  font-family: "Cormorant Garamond", Georgia, serif;
+  font-size: 86px;
+  font-weight: 600;
+  fill: #3B2A1F;
+}
+/* Inside of the flap: floral liner + lace + pearl from the open-envelope image.
+   script.js fills in the picture (with the blue background removed). */
+.flap-back {
+  height: 89.7%;   /* the open flap is a bit shorter than the envelope body */
+  transform: rotateX(180deg);
+  background: linear-gradient(0deg, #E9E2D6, #DDD4C6);
+  clip-path: polygon(0 100%, 100% 100%, 50% 0);   /* fallback shape until the picture loads */
+}
+.flap-back.has-liner { clip-path: none; background-size: 100% 100%; background-repeat: no-repeat; }
+
+/* --- Opening sequence --- */
+.envelope.is-open .env-flap { transform: rotateX(180deg); }
+.envelope.letter-out .env-flap { z-index: 1; }
+.envelope.letter-out .letter { transform: translateY(-62%); }
+
+/* ========== INVITATION ========== */
+.invitation {
+  min-height: 100vh;
+  min-height: 100svh;
+  display: flex;
+  justify-content: center;
+  align-items: flex-start;
+  padding: clamp(1.5rem, 6vw, 4rem) 16px 4rem;
+}
+
+.card {
+  position: relative;
+  width: 100%;
+  max-width: 720px;
+  padding: clamp(2rem, 6vw, 3.5rem) clamp(1.1rem, 5vw, 3rem);
+  text-align: center;
+  background: rgba(255, 253, 248, .88);
+  border: 1px solid rgba(166, 183, 145, .4);
+  border-radius: 22px;
+  box-shadow: 0 30px 60px -30px rgba(61, 70, 54, .38);
+  opacity: 0;
+  transform: scale(.96);
+  transition: opacity .8s ease, transform 1s cubic-bezier(.22, .8, .3, 1);
+}
+.is-visible .card { opacity: 1; transform: none; }
+
+/* Staggered fade-up for each line */
+.reveal {
+  opacity: 0;
+  transform: translateY(18px);
+  transition: opacity .9s ease, transform .9s cubic-bezier(.22, .8, .3, 1);
+  transition-delay: calc(var(--i, 0) * 140ms + 200ms);
+}
+.is-visible .reveal { opacity: 1; transform: none; }
+
+.garland { width: min(240px, 70%); height: auto; margin: 0 auto .6rem; display: block; }
+
+.kicker {
+  font-size: clamp(.72rem, 2.4vw, .85rem);
+  letter-spacing: .32em;
+  text-transform: uppercase;
+  color: var(--sage-deep);
+}
+
+.names {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  margin: 1rem 0 .3rem;
+  font-family: var(--script);
+  font-weight: 400;
+  font-size: clamp(2.7rem, 11vw, 5.2rem);
+  line-height: 1.1;
+}
+.names:focus { outline: none; }
+.names .amp { font-size: .6em; line-height: 1; color: var(--rose); }
+
+.announce { font-style: italic; font-size: clamp(1.3rem, 4.5vw, 1.75rem); }
+
+.dots { display: flex; justify-content: center; gap: .6rem; margin: 1.6rem 0; }
+.dots span { width: 10px; height: 10px; border-radius: 50%; background: var(--c); }
+
+.date { display: flex; flex-direction: column; gap: .15rem; }
+.date span { font-size: .85rem; letter-spacing: .3em; text-transform: uppercase; color: var(--muted); }
+.date strong { font-weight: 500; font-size: clamp(1.6rem, 5.5vw, 2.2rem); }
+
+.place { margin-top: .4rem; font-size: 1.1rem; color: var(--muted); }
+
+/* Photo strip: flat row, full page width, slides left forever */
+.strip {
+  --size: clamp(260px, 34vw, 620px);  /* photo width: about 3 across on a computer */
+  --gap: 0px;                          /* photos touch */
+  width: 100vw;
+  margin: 2.2rem 0 2rem calc(50% - 50vw);  /* break out of the card to span the page */
+  overflow: hidden;
+  box-shadow: 0 18px 36px -24px rgba(61, 70, 54, .55);
+}
+.strip-track {
+  display: flex;
+  width: max-content;
+  animation: slide-left var(--speed, 45s) linear infinite;  /* lower = faster */
+}
+.strip:hover .strip-track,
+.strip.is-paused .strip-track { animation-play-state: paused; }
+.strip-set {
+  display: flex;
+  gap: var(--gap);
+  padding-right: var(--gap);
+}
+.strip .photo {
+  flex: none;
+  width: var(--size);
+  aspect-ratio: 4 / 3;   /* wide, landscape tiles */
+  margin: 0;
+}
+@keyframes slide-left {
+  from { transform: translateX(0); }
+  to   { transform: translateX(-50%); }   /* the row is doubled, so -50% loops seamlessly */
+}
+.photo {
+  position: relative;
+  overflow: hidden;
+  display: grid;
+  place-items: center;
+  background: linear-gradient(135deg, var(--a), var(--b));
+}
+.photo img { position: absolute; inset: 0; width: 100%; height: 100%; object-fit: cover; }
+.photo-placeholder { padding: .4rem; font-style: italic; font-size: clamp(.75rem, 2.6vw, .95rem); color: rgba(61, 70, 54, .7); }
+
+/* Countdown */
+.countdown { display: flex; justify-content: center; gap: clamp(1.2rem, 6vw, 2.6rem); margin: 0 0 2.2rem; }
+.countdown div { display: flex; flex-direction: column; gap: .2rem; }
+.countdown b { font-weight: 500; font-size: clamp(1.8rem, 6vw, 2.4rem); line-height: 1; }
+.countdown small { font-size: .7rem; letter-spacing: .22em; text-transform: uppercase; color: var(--muted); }
+.countdown .today { font-family: var(--script); font-size: 2rem; color: var(--rose); }
+
+/* Buttons */
+.actions { display: flex; flex-wrap: wrap; justify-content: center; gap: .8rem; }
+.btn {
+  min-width: 190px;
+  padding: .85rem 1.8rem;
+  border-radius: 999px;
+  font-family: var(--serif);
+  font-size: 1.05rem;
+  font-weight: 600;
+  letter-spacing: .14em;
+  text-transform: uppercase;
+  text-decoration: none;
+  transition: transform .2s ease, background-color .2s ease, box-shadow .2s ease;
+}
+.btn:hover { transform: translateY(-2px); }
+.btn:focus-visible { outline: 2px solid var(--ink); outline-offset: 3px; }
+.btn-primary { background: var(--sage-deep); color: #fff; box-shadow: 0 10px 20px -10px rgba(79, 95, 65, .7); }
+.btn-primary:hover { background: #5E6F50; }
+.btn-ghost { border: 1px solid var(--sage-deep); color: var(--sage-deep); }
+.btn-ghost:hover { background: rgba(166, 183, 145, .2); }
+
+.rsvp-by { margin-top: 1.2rem; font-style: italic; color: var(--muted); }
+.faq-link { margin-top: .4rem; font-size: 1rem; color: var(--muted); }
+.faq-link a { color: var(--sage-deep); font-weight: 600; }
+
+/* ========== Falling petals ========== */
+.petals { position: fixed; inset: 0; z-index: 50; overflow: hidden; pointer-events: none; }
+.petal {
+  position: absolute;
+  top: -6vh;
+  left: var(--x);
+  width: var(--s);
+  height: calc(var(--s) * 1.35);
+  border-radius: 80% 0 80% 0;
+  background: var(--c);
+  opacity: .8;
+  animation: fall var(--d) linear var(--delay) infinite both;
+}
+
+@keyframes fall {
+  0%   { transform: translate3d(0, 0, 0) rotate(0deg); }
+  100% { transform: translate3d(var(--drift), 112vh, 0) rotate(var(--spin)); }
+}
+@keyframes float {
+  0%, 100% { transform: translateY(0) rotate(-1deg); }
+  50%      { transform: translateY(-10px) rotate(1deg); }
+}
+@keyframes pulse {
+  0%, 100% { opacity: .55; }
+  50%      { opacity: 1; }
+}
+
+/* Respect guests who turn off motion on their phone */
+@media (prefers-reduced-motion: reduce) {
+  *, *::before, *::after { animation: none !important; transition-duration: .01ms !important; transition-delay: 0s !important; }
+  /* No sliding: let guests swipe the photo row themselves */
+  .strip { overflow-x: auto; }
+  .strip-set[aria-hidden] { display: none; }
+}
