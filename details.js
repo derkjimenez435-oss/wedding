@@ -44,7 +44,7 @@
   const sendBtn = document.getElementById('shuttleSend');
   const thanks = document.getElementById('shuttleThanks');
   const THANK_YOU = {
-    yes: "Great! See you in the hotel lobby at 5:00 PM.",
+    yes: "Great! See you in the hotel lobby at 4:45 PM.",
     no: "No problem! We'll see you at the ranch at 6:00 PM.",
   };
   let chosen = null;
