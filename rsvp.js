@@ -99,12 +99,14 @@
       b.setAttribute('aria-pressed', String(member.answer === value));
       b.disabled = closed;
       b.addEventListener('click', () => {
-        member.answer = value;
-        wrap.querySelectorAll('button').forEach((x) => x.setAttribute('aria-pressed', String(x === b)));
+        // Tapping the chosen answer again clears it (unless it was already saved before)
+        const next = (member.answer === value && !member.attending) ? '' : value;
+        member.answer = next;
+        wrap.querySelectorAll('button').forEach((x) => x.setAttribute('aria-pressed', String(next !== '' && x === b)));
         const li = wrap.closest('li');
-        li.classList.toggle('is-yes', value === 'yes');
-        li.classList.toggle('is-no', value === 'no');
-        if (member.plusOne) li.querySelector('.rsvp-plus-names').hidden = value !== 'yes';
+        li.classList.toggle('is-yes', next === 'yes');
+        li.classList.toggle('is-no', next === 'no');
+        if (member.plusOne) li.querySelector('.rsvp-plus-names').hidden = next !== 'yes';
         say($('sendMsg'), '');
       });
       wrap.appendChild(b);
@@ -112,15 +114,52 @@
     return wrap;
   }
 
+  // Same name matching as the Google Sheet script: no accents, spaces or punctuation
+  const nameKey = (s) => String(s || '').normalize('NFD').replace(/[̀-ͯ]/g, '').toLowerCase().replace(/[^a-z0-9]/g, '');
+
+  // The guest who searched; everyone else in the party is optional
+  function findMe() {
+    if (!searched) return null;
+    const f = nameKey(searched.first), l = nameKey(searched.last);
+    return members.find((m) => !m.plusOne && nameKey(m.first) === f && nameKey(m.last) === l)
+      || members.find((m) => !m.plusOne && nameKey(m.first) === f && !nameKey(m.last))
+      || null;
+  }
+
+  // You first, then your own plus-one, then everyone else in the party
+  function orderedMembers(me) {
+    if (!me) return { mine: [], others: members.slice() };
+    const myName = nameKey(fullName(me));
+    const mine = [me, ...members.filter((m) => m.plusOne && nameKey(m.plusOneOf) === myName)];
+    return { mine, others: members.filter((m) => !mine.includes(m)) };
+  }
+
   function renderParty() {
     guestList.textContent = '';
-    const named = members.filter((m) => !m.plusOne);
+    const me = findMe();
+    const { mine, others } = orderedMembers(me);
     const answeredBefore = members.some((m) => m.attending);
 
-    members.forEach((m) => {
+    const addDivider = (title, note) => {
+      const li = document.createElement('li');
+      li.className = 'rsvp-divider';
+      li.innerHTML = '<p class="rsvp-divider-title"></p><p class="rsvp-divider-note"></p>';
+      li.firstChild.textContent = title;
+      li.lastChild.textContent = note;
+      guestList.appendChild(li);
+    };
+
+    [...mine, ...others].forEach((m, index) => {
+      if (me && others.length && index === mine.length) {
+        addDivider('Others in your party', closed
+          ? ''
+          : "Optional. You can answer for them if you know, or leave it and they can RSVP with their own name.");
+      }
       m.answer = m.attending || '';
       const li = document.createElement('li');
       li.className = 'rsvp-guest';
+      m.el = li;
+      if (m === me) li.classList.add('is-me');
       if (m.answer) li.classList.add(m.answer === 'yes' ? 'is-yes' : 'is-no');
 
       const name = document.createElement('p');
@@ -146,6 +185,12 @@
         names.querySelectorAll('input').forEach((i) => { i.disabled = closed; });
         li.appendChild(names);
       } else {
+        if (m === me && others.length) {
+          const tag = document.createElement('span');
+          tag.className = 'rsvp-tag';
+          tag.textContent = 'You';
+          li.appendChild(tag);
+        }
         name.textContent = fullName(m);
         li.append(name, choiceButtons(m, ['Joyfully accepts', 'Regretfully declines']));
       }
@@ -155,9 +200,7 @@
     $('alreadyNote').hidden = !answeredBefore || closed;
     $('partyHelp').textContent = closed
       ? 'RSVPs closed on June 1, 2027. Here are your answers. To make a change, please text Sarah at (832) 372-3304.'
-      : named.length > 1
-        ? 'Choose an answer for each person in your party.'
-        : 'Please choose your answer below.';
+      : 'Please choose your answer below.';
     $('noteWrap').hidden = closed;
     $('sendBtn').hidden = closed;
     say($('sendMsg'), '');
@@ -168,24 +211,29 @@
     if (closed) return;
     const msg = $('sendMsg');
 
-    const missing = members.filter((m) => !m.plusOne && !m.answer);
-    if (missing.length) {
-      say(msg, `Please choose an answer for ${missing.map(fullName).join(' and ')}.`, true);
+    // You only have to answer for yourself; everyone else in the party is optional
+    const me = findMe();
+    if (me && !me.answer) {
+      say(msg, 'Please choose your own answer.', true);
+      me.el.querySelector('.rsvp-choice').focus();
+      return;
+    }
+    if (!members.some((m) => m.answer)) {
+      say(msg, 'Please choose an answer.', true);
       return;
     }
 
     const answers = [];
-    const items = guestList.querySelectorAll('li');
-    for (let i = 0; i < members.length; i++) {
-      const m = members[i];
-      if (!m.answer) continue;   // unanswered plus-one: leave it as it is
+    for (const m of members) {
+      if (!m.answer) continue;   // no answer for this person: leave it for them
+      if (m !== me && !m.plusOne && m.answer === m.attending) continue;   // already saved, unchanged
       const a = { id: m.id, attending: m.answer };
       if (m.plusOne) {
-        const f = items[i].querySelector('.plus-first').value.trim();
-        const l = items[i].querySelector('.plus-last').value.trim();
+        const f = m.el.querySelector('.plus-first').value.trim();
+        const l = m.el.querySelector('.plus-last').value.trim();
         if (m.answer === 'yes' && (!f || !l)) {
           say(msg, "Please add your guest's first and last name.", true);
-          items[i].querySelector(f ? '.plus-last' : '.plus-first').focus();
+          m.el.querySelector(f ? '.plus-last' : '.plus-first').focus();
           return;
         }
         if (f && l) { a.first = f; a.last = l; m.first = f; m.last = l; }
@@ -231,11 +279,17 @@
 
   // ---------- Step 3: thank you ----------
   function renderDone() {
-    const coming = members.filter((m) => m.attending === 'yes');
+    const me = findMe();
+    const { mine, others } = orderedMembers(me);
     const list = $('doneList');
     list.textContent = '';
-    members.forEach((m) => {
-      if (!m.attending || (m.plusOne && !m.first)) return;
+    const waiting = [];
+    [...mine, ...others].forEach((m) => {
+      if (!m.attending) {
+        if (!m.plusOne) waiting.push(fullName(m));
+        return;
+      }
+      if (m.plusOne && !m.first) return;
       const li = document.createElement('li');
       li.className = m.attending === 'yes' ? 'is-yes' : 'is-no';
       li.innerHTML = '<span></span><b></b>';
@@ -243,8 +297,16 @@
       li.querySelector('b').textContent = m.attending === 'yes' ? 'Attending' : 'Not attending';
       list.appendChild(li);
     });
+    if (waiting.length) {
+      const li = document.createElement('li');
+      li.className = 'is-waiting';
+      li.textContent = `Not answered yet: ${waiting.join(', ')}. They can RSVP anytime with their own name.`;
+      list.appendChild(li);
+    }
 
-    if (coming.length) {
+    // The thank-you is about the person who replied
+    const coming = me ? me.attending === 'yes' : members.some((m) => m.attending === 'yes');
+    if (coming) {
       $('doneTitle').textContent = "We can't wait to see you!";
       $('doneText').textContent = "Your RSVP is saved. Take a look at the wedding details for the timeline, dress code, and the free shuttle from the hotel.";
       $('doneDetails').hidden = false;

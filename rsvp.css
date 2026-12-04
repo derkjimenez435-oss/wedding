@@ -92,6 +92,12 @@ button.btn:disabled { opacity: .6; cursor: wait; transform: none; }
   text-transform: uppercase;
   color: var(--sage-deep);
 }
+.rsvp-guest.is-me { border-width: 2px; }
+.rsvp-divider { margin-top: .9rem; padding: 0 .4rem; }
+.rsvp-divider-title { font-family: var(--script); font-size: clamp(1.8rem, 6vw, 2.1rem); line-height: 1.2; }
+.rsvp-divider-note { margin-top: .15rem; font-style: italic; color: var(--muted); line-height: 1.45; }
+.rsvp-divider-note:empty { display: none; }
+.rsvp-summary li.is-waiting { display: block; border-bottom: 0; font-size: 1rem; font-style: italic; color: var(--muted); }
 .rsvp-plus-hint { margin-top: .2rem; font-style: italic; color: var(--muted); }
 .rsvp-plus-names { margin-top: 1rem; }
 
